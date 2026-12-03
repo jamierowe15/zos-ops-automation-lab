@@ -1,16 +1,18 @@
 <div align="center">
 
-# 🍁 Maple Ops Automation Lab
+# 🍁 z/OS Ops Automation Lab
+
+> **Note:** This is a personal practice project with a made-up name. It is not affiliated with any company, and it is not affiliated with or endorsed by IBM.
 
 **A mainframe automation toolkit in REXX on real IBM z/OS: table-driven message monitoring, automatic recovery and a GDPS-style DR runbook engine**
 
-[![rexx-tests](https://github.com/jamierowe15/maple-ops-automation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/maple-ops-automation-lab/actions/workflows/ci.yml)
+[![rexx-tests](https://github.com/jamierowe15/zos-ops-automation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/zos-ops-automation-lab/actions/workflows/ci.yml)
 [![Platform](docs/badges/platform.svg)](#-results)
 [![Stack](docs/badges/stack.svg)](#-repository-layout)
 [![Tests](docs/badges/tests.svg)](tests/run-tests.sh)
 [![License](docs/badges/license.svg)](LICENSE)
 
-### [📊 Live alert report](https://jamierowe15.github.io/maple-ops-automation-lab/) · [📘 Lab guide](LAB-GUIDE.md) · [📐 Standards](STANDARDS.md) · [🧾 DR audit trail](evidence/DRLOG.txt)
+### [📊 Live alert report](https://jamierowe15.github.io/zos-ops-automation-lab/) · [📘 Lab guide](LAB-GUIDE.md) · [📐 Standards](STANDARDS.md) · [🧾 DR audit trail](evidence/DRLOG.txt)
 
 </div>
 
@@ -19,6 +21,10 @@
 A small mainframe automation toolkit written in **REXX on IBM z/OS** (IBM Z Xplore). At lab scale, it does the work of a mainframe automation team: watching job output for problems, fixing the ones it knows how to fix, escalating the rest, and running a disaster-recovery site switch step by step.
 
 > **Honesty note.** GDPS, NetView and System Automation for z/OS are licensed IBM products that aren't available in a free sandbox. This lab is **modelled on** how they work, using standard z/OS features (REXX, TSO, JES2, JCL). The z/OS parts run on a real IBM z/OS system through IBM Z Xplore.
+
+## Prerequisites
+
+- **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before working on this lab. It runs on real z/OS through IBM Z Xplore, and IBM Z Xplore's Terms of Use apply. Sign up free at https://www.ibm.com/z/resources/zxplore.
 
 ## 📑 Contents
 - [What it does](#-what-it-does)
@@ -96,7 +102,7 @@ evidence     job logs, reports and screenshots from the real runs
 | `RESUME` from checkpoint | ✅ Completed (CC 0000) |
 | Switch-back (`RUNBACK`) | ✅ CC 0000 |
 
-**Evidence:** job logs in [`evidence/joblogs`](evidence/joblogs), the alert report in [`evidence/reports`](evidence/reports) ([live view](https://jamierowe15.github.io/maple-ops-automation-lab/)), and the DR audit trail in [`evidence/DRLOG.txt`](evidence/DRLOG.txt).
+**Evidence:** job logs in [`evidence/joblogs`](evidence/joblogs), the alert report in [`evidence/reports`](evidence/reports) ([live view](https://jamierowe15.github.io/zos-ops-automation-lab/)), and the DR audit trail in [`evidence/DRLOG.txt`](evidence/DRLOG.txt).
 
 ## 🔗 Related labs
 

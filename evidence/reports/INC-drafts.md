@@ -1,6 +1,6 @@
 # Incident drafts from MSGMON (z/OS, release lab production run)
 
-Created by the Maple Ops Automation Lab. Paste into ServiceNow and fill in the blanks.
+Created by the z/OS Ops Automation Lab. Paste into ServiceNow and fill in the blanks.
 
 ## OPSJOB2 (JOB06198) - RC>4 detected by automation
 

@@ -1,4 +1,4 @@
-# Lab guide: Maple Ops Automation Lab (5 days)
+# Lab guide: z/OS Ops Automation Lab (5 days)
 
 You can do every step with the menu in `RUN-MAPLE-LABS.cmd`, or by hand in VS Code with Zowe Explorer. Do at least Days 2 and 3 **by hand once**, even if you use the menu afterwards. Interviewers ask what you did, and "I submitted it, read the job log and saw IEF212I" is a much better answer than "a script did it".
 
@@ -11,7 +11,7 @@ Wherever you see `Z12345`, use your own Z Xplore user ID.
 **Goal:** get the libraries onto z/OS.
 
 1. If you've already set up Z Xplore for the Maple Host Release Lab, you're connected. If not, complete the Z Xplore VS Code / Zowe setup challenge first.
-2. Menu option **1** creates this repo in `Documents\MapleLabs\maple-ops-automation-lab`.
+2. Menu option **1** creates this repo in `Documents\MapleLabs\zos-ops-automation-lab`.
 3. Menu option **2** runs the offline rehearsal on your PC, if you have a REXX interpreter. Otherwise skip it: GitHub Actions runs the same 30 tests on every push.
 4. **By hand:** in VS Code, open `src/jcl/OPSALLOC.jcl` -> right-click -> **Submit as JCL**. You need `CC 0000`. (Rerunning it fails with duplicate names; that's expected.)
 5. Upload the members. In Zowe Explorer's Data Sets view:

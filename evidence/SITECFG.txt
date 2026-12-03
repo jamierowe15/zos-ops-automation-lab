@@ -1,4 +1,4 @@
-* Maple Ops DR lab - simulated two-site configuration
+* z/OS Ops DR lab - simulated two-site configuration
 ACTIVE=SITEA
 SITEA.STATUS=READY
 SITEB.STATUS=READY
