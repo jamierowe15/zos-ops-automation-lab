@@ -8,7 +8,7 @@ if errorlevel 1 pause
 exit /b
 : end of batch part, PowerShell starts below #>
 # =====================================================================
-#  RUN-MAPLE-LABS  -  Maple Ops Automation Lab + Maple Host Release Lab
+#  RUN-MAPLE-LABS  -  z/OS Ops Automation Lab + Maple Host Release Lab
 #  Double-click the .cmd file. Everything below is PowerShell.
 # =====================================================================
 $ErrorActionPreference = 'Continue'
@@ -17,7 +17,7 @@ $Version  = '1.0'
 $Self     = $env:MAPLE_SELF
 $Docs     = [Environment]::GetFolderPath('MyDocuments')
 $Root     = Join-Path $Docs 'MapleLabs'
-$Repo     = Join-Path $Root 'maple-ops-automation-lab'
+$Repo     = Join-Path $Root 'zos-ops-automation-lab'
 $Work     = Join-Path $Repo 'build'
 $Evid     = Join-Path $Repo 'evidence'
 $Reports  = Join-Path $Evid 'reports'
@@ -74,7 +74,7 @@ function Get-UserId {
 
 # ------------------------------------------------------ 1. repo files
 function Write-Repo {
-  Head 'Creating / updating the Maple Ops Automation Lab repo'
+  Head 'Creating / updating the z/OS Ops Automation Lab repo'
   $files = Get-EmbeddedFiles
   $keep  = @('README.md')
   $n = 0; $kept = 0
@@ -450,7 +450,7 @@ function Save-Xlsx($csv, $xlsx) {
     [void]$ws.UsedRange.Columns.AutoFit()
     $s = $wb.Worksheets.Add()
     $s.Name = 'Summary'
-    $s.Cells.Item(1, 1).Value2 = 'Maple Ops Automation Lab - alert summary'
+    $s.Cells.Item(1, 1).Value2 = 'z/OS Ops Automation Lab - alert summary'
     $s.Cells.Item(1, 1).Font.Bold = $true
     $s.Cells.Item(3, 1).Value2 = 'Severity'; $s.Cells.Item(3, 2).Value2 = 'Alerts'
     $s.Cells.Item(3, 4).Value2 = 'Action';   $s.Cells.Item(3, 5).Value2 = 'Alerts'
@@ -491,7 +491,7 @@ function Build-Report($alertFile, $where) {
   $md = New-Object System.Text.StringBuilder
   [void]$md.AppendLine('# Incident drafts from MSGMON (' + $where + ')')
   [void]$md.AppendLine('')
-  [void]$md.AppendLine('Created by the Maple Ops Automation Lab. Paste into ServiceNow and fill in the blanks.')
+  [void]$md.AppendLine('Created by the z/OS Ops Automation Lab. Paste into ServiceNow and fill in the blanks.')
   foreach ($g in ($esc | Group-Object Job)) {
     $last = $g.Group | Sort-Object Run | Select-Object -Last 1
     $hits = @($rows | Where-Object { $_.Job -eq $last.Job -and $_.Run -eq $last.Run })
@@ -521,12 +521,12 @@ function Build-Report($alertFile, $where) {
   $enc = { param($s) [System.Net.WebUtility]::HtmlEncode([string]$s) }
   $col = @{ CRIT = '#b42318'; HIGH = '#c4320a'; WARN = '#b54708'; INFO = '#027a48' }
   $h = New-Object System.Text.StringBuilder
-  [void]$h.Append('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Maple Ops alert report</title>')
+  [void]$h.Append('<!DOCTYPE html><html><head><meta charset="utf-8"><title>z/OS Ops alert report</title>')
   [void]$h.Append('<style>body{font-family:Segoe UI,Arial,sans-serif;margin:32px;color:#1d2939}h1{color:#1F3864}')
   [void]$h.Append('table{border-collapse:collapse;width:100%;font-size:13px}th{background:#1F3864;color:#fff;text-align:left}')
   [void]$h.Append('th,td{padding:6px 8px;border-bottom:1px solid #e4e7ec}.k{display:inline-block;margin:0 16px 16px 0;padding:12px 16px;border:1px solid #e4e7ec;border-radius:8px}')
   [void]$h.Append('.k b{display:block;font-size:24px}code{font-size:12px}</style></head><body>')
-  [void]$h.Append('<h1>Maple Ops Automation Lab: alert report</h1><p>Source: ' + $where + ', ' + (Get-Date -Format 'yyyy-MM-dd HH:mm') + '</p>')
+  [void]$h.Append('<h1>z/OS Ops Automation Lab: alert report</h1><p>Source: ' + $where + ', ' + (Get-Date -Format 'yyyy-MM-dd HH:mm') + '</p>')
   foreach ($v in 'CRIT', 'HIGH', 'WARN', 'INFO') {
     $c = @($rows | Where-Object { $_.Severity -eq $v }).Count
     [void]$h.Append('<span class="k" style="color:' + $col[$v] + '"><b>' + $c + '</b>' + $v + '</span>')
@@ -759,7 +759,7 @@ function Release-Full {
   $incDraft = Join-Path $Reports 'INC-drafts.md'
   if (Test-Path $incDraft) { New-Dir (Join-Path $rl 'change'); Copy-Item $incDraft (Join-Path $rl 'change\INC-detected-by-MSGMON.md') -Force }
   $inc = SN-Post $sn 'incident' @{ short_description = ('MPSTREAM STEP030 failed in PROD: ' + $prod.retcode); urgency = '2'; impact = '2'
-    description = ('Detected by MSGMON (Maple Ops Automation Lab). Job ' + $prod.jobid + '. Nightly interest accrual report not produced.'); caused_by = $(if ($chg1) { $chg1.sys_id } else { '' }) }
+    description = ('Detected by MSGMON (z/OS Ops Automation Lab). Job ' + $prod.jobid + '. Nightly interest accrual report not produced.'); caused_by = $(if ($chg1) { $chg1.sys_id } else { '' }) }
   Head 'Release lab Day 5: emergency change CHG0002 (v1.1 numeric edits)'
   $mark = $script:RLLog.Count
   $chg2 = SN-Post $sn 'change_request' @{ type = 'emergency'; short_description = 'CHG0002 Emergency: MPINTCLC v1.1 numeric edits (fix for the S0C7 incident)'
@@ -864,18 +864,18 @@ function Publish {
     git add -A
     git diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
-      $msg = Ask 'Commit message' ('Maple Ops Automation Lab update ' + (Get-Date -Format 'yyyy-MM-dd'))
+      $msg = Ask 'Commit message' ('z/OS Ops Automation Lab update ' + (Get-Date -Format 'yyyy-MM-dd'))
       git commit -m $msg | Out-Null
       Ok 'Committed'
     } else { Ok 'Nothing new to commit' }
     git remote get-url origin 2>$null | Out-Null
     if ($LASTEXITCODE -ne 0) {
-      gh repo create maple-ops-automation-lab --public --source . --remote origin --push `
+      gh repo create zos-ops-automation-lab --public --source . --remote origin --push `
         --description 'REXX mainframe automation on z/OS: table-driven message monitor, auto-recovery, GDPS-style DR runbook'
     } else { git push -u origin main }
     if ($LASTEXITCODE -eq 0) {
-      Ok "https://github.com/$login/maple-ops-automation-lab"
-      Start-Process "https://github.com/$login/maple-ops-automation-lab/actions"
+      Ok "https://github.com/$login/zos-ops-automation-lab"
+      Start-Process "https://github.com/$login/zos-ops-automation-lab/actions"
     } else { Bad 'Push failed. Read the message above.' }
   } finally { Pop-Location }
   $rl = Find-ReleaseLab
@@ -938,7 +938,7 @@ function Main {
           Publish
         } finally { $script:Auto = $false }
         Head 'All done'
-        Ok 'Ops lab evidence: Documents\MapleLabs\maple-ops-automation-lab\evidence'
+        Ok 'Ops lab evidence: Documents\MapleLabs\zos-ops-automation-lab\evidence'
         Ok 'Release lab evidence: its evidence\auto-run folder'
       }
       'Q' { return }
@@ -966,7 +966,7 @@ build/
 ~$*
 '@
   $f['LAB-GUIDE.md'] = @'
-# Lab guide: Maple Ops Automation Lab (5 days)
+# Lab guide: z/OS Ops Automation Lab (5 days)
 
 You can do every step with the menu in `RUN-MAPLE-LABS.cmd`, or by hand in VS Code with Zowe Explorer. Do at least Days 2 and 3 **by hand once**, even if you use the menu afterwards. Interviewers ask what you did, and "I submitted it, read the job log and saw IEF212I" is a much better answer than "a script did it".
 
@@ -979,7 +979,7 @@ Wherever you see `Z12345`, use your own Z Xplore user ID.
 **Goal:** get the libraries onto z/OS.
 
 1. If you've already set up Z Xplore for the Maple Host Release Lab, you're connected. If not, complete the Z Xplore VS Code / Zowe setup challenge first.
-2. Menu option **1** creates this repo in `Documents\MapleLabs\maple-ops-automation-lab`.
+2. Menu option **1** creates this repo in `Documents\MapleLabs\zos-ops-automation-lab`.
 3. Menu option **2** runs the offline rehearsal on your PC, if you have a REXX interpreter. Otherwise skip it: GitHub Actions runs the same 30 tests on every push.
 4. **By hand:** in VS Code, open `src/jcl/OPSALLOC.jcl` -> right-click -> **Submit as JCL**. You need `CC 0000`. (Rerunning it fails with duplicate names; that's expected.)
 5. Upload the members. In Zowe Explorer's Data Sets view:
@@ -1069,7 +1069,7 @@ Wherever you see `Z12345`, use your own Z Xplore user ID.
 *Built a REXX automation toolkit on IBM z/OS (IBM Z Xplore) that detects job failures from message IDs, applies table-driven recovery with retry limits, and runs a checkpointed DR site-switch runbook modelled on GDPS planned actions, including fault-injection drills and resume; automated Excel alert reporting with PowerShell and Zowe CLI.*
 '@
   $f['README.md'] = @'
-# Maple Ops Automation Lab
+# z/OS Ops Automation Lab
 
 ![rexx-tests](../../actions/workflows/ci.yml/badge.svg)
 
@@ -1510,7 +1510,7 @@ MAPLE OPS INPUT RECORD 0001 - CREATED BY RECOVERY PROCEDURE OPSFIX1
 '@
   $f['src/rexx/DRSWITCH.rexx'] = @'
 /* REXX ****************************************************************
-* DRSWITCH  Maple Ops DR site-switch runbook engine          v1.0
+* DRSWITCH  z/OS Ops DR site-switch runbook engine          v1.0
 *
 * Purpose  Run an ordered DR runbook (modelled on the way GDPS
 *          scripts are lists of high-level statements) against a
@@ -1735,7 +1735,7 @@ LoadCfg:
 
 SaveCfg:
   out.0 = 1
-  out.1 = '* Maple Ops DR lab - simulated two-site configuration'
+  out.1 = '* z/OS Ops DR lab - simulated two-site configuration'
   do _j = 1 to ncfg
     _t = _j + 1
     out._t = ckey._j'='cval._j
@@ -1832,7 +1832,7 @@ WriteRes: /* write out. to a data set or file; APPEND|REPLACE */
 '@
   $f['src/rexx/MSGMON.rexx'] = @'
 /* REXX ****************************************************************
-* MSGMON   Maple Ops message monitor                         v1.0
+* MSGMON   z/OS Ops message monitor                         v1.0
 *
 * Purpose  Scan collected job logs for message IDs, match each one
 *          against the table-driven rules in MSGTABLE, write one
@@ -2157,7 +2157,7 @@ WriteRes: /* write out. to a data set or file; APPEND|REPLACE */
 '@
   $f['tests/run-tests.sh'] = @'
 #!/usr/bin/env bash
-# Offline regression tests for the Maple Ops Automation Lab.
+# Offline regression tests for the z/OS Ops Automation Lab.
 # Runs the same REXX that runs on z/OS, using Regina REXX on Linux.
 # Used by GitHub Actions on every push, and safe to run in WSL.
 set -u
