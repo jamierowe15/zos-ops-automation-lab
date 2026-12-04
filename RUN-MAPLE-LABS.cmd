@@ -305,7 +305,7 @@ function Fix-Libraries($libs) {   # $libs = list of @(dsn, recfm, lrecl-or-blksi
   $ok = $true
   foreach ($l in $need) {
     if ((DS-Org $l[0]) -like 'PO*') { Ok ($l[0] + ' is now a library') }
-    else { Bad ($l[0] + ' is still not a library. Open the LIBALLOC job output in VS Code and send it to Claude.'); $ok = $false }
+    else { Bad ($l[0] + ' is still not a library. Open the LIBALLOC job output in VS Code and review it.'); $ok = $false }
   }
   return $ok
 }
@@ -824,7 +824,7 @@ function Release-Full {
   [IO.File]::WriteAllText($sum, $sb.ToString())
   $bad = @($script:RLLog | Where-Object { -not $_.Pass }).Count
   Head 'Release lab automated run finished'
-  if ($bad) { Warn "$bad step(s) did not end as expected. Open evidence\auto-run in the release lab and send the job log to Claude." }
+  if ($bad) { Warn "$bad step(s) did not end as expected. Open evidence\auto-run in the release lab and review the job log." }
   else { Ok 'Every step ended as expected' }
   Ok ('Summary: ' + $sum)
 }
