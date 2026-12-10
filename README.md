@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 # 🍁 z/OS Ops Automation Lab
@@ -22,7 +24,7 @@ A small mainframe automation toolkit written in **REXX on IBM z/OS** (IBM Z Xplo
 
 > **Honesty note.** GDPS, NetView and System Automation for z/OS are licensed IBM products that aren't available in a free sandbox. This lab is **modelled on** how they work, using standard z/OS features (REXX, TSO, JES2, JCL). The z/OS parts run on a real IBM z/OS system through IBM Z Xplore.
 
-## Prerequisites
+## ✅ Prerequisites
 
 - **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before working on this lab. It runs on real z/OS through IBM Z Xplore, and IBM Z Xplore's Terms of Use apply. Sign up free at https://www.ibm.com/z/resources/zxplore.
 
@@ -120,3 +122,20 @@ evidence     job logs, reports and screenshots from the real runs
 *Maple is fictional. GDPS, NetView and System Automation are IBM trademarks and are modelled, not used.*
 
 </div>
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] Scheduled runs on z/OS with result history
+- [ ] More automated recovery rules
+- [ ] Dashboard for job and message trends
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
