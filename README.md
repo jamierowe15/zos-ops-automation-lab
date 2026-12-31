@@ -111,7 +111,7 @@ evidence     job logs, reports and screenshots from the real runs
 | Lab | Focus |
 |---|---|
 | [Maple Host Release Lab](https://github.com/jamierowe15/maple-host-release-lab) | COBOL release on z/OS: PAT, CAB, emergency change, restart, PIR, SOX controls |
-| [Fort Charles PAM Lab](https://github.com/jamierowe15/fort-charles-pam-lab) | PowerShell privileged access management lab modelled on CyberArk PAS |
+| [Maple Crypto Ops Lab](https://github.com/jamierowe15/maple-crypto-ops-lab) | Keys, certificates and secrets: PKI, HSM, Vault and TLS break-fix drills |
 
 ---
 
